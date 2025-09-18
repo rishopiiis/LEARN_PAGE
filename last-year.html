@@ -9,211 +9,36 @@
   <script type="module"
           src="https://unpkg.com/@google/model-viewer@^3.3.0/dist/model-viewer.min.js">
   </script>
-  <style>
-
-
-section{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  background:url(https://image.freepik.com/free-photo/sport-composition-with-modern-elements_23-2147914163.jpg);
-  background-attachment:fixed;
-  background-repeat:no-repeat;
-  background-size: 100% 100%;
+    <style>
+        .card {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  overflow: hidden;
 }
 
-section:before{
-  content:'';
-  position:absolute;
-  top:0;
-  left:0;
-  width:300px;
-  height:100%;
-  background:url(https://image.freepik.com/free-photo/sport-composition-with-modern-elements_23-2147914163.jpg);
-  background-attachment:fixed;
-  background-repeat:no-repeat;
-  background-size: 100% 100%;
-  box-shadow:20px 0 100px rgba(0,0,0,0.2),
-              -20px 0 100px rgba(0,0,0,0.2);
-  background-size:110%;
-  animation: animate 5s ease-in-out infinite;
+.balloon {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #ff4d4d, #ff1a1a);
+  border-radius: 50% 50% 50% 50%;
+  bottom: -80px; /* start below the robot */
+  left: 50%;
+  transform: translateX(-50%);
+  animation: floatBalloon 6s infinite ease-in-out;
 }
 
-@keyframes animate{
-  0%,100%{
-    left:0px;
-  }
+#balloon2 { animation-delay: 1s; background: radial-gradient(circle at 30% 30%, #4d94ff, #1a75ff); left: 30%; }
+#balloon3 { animation-delay: 2s; background: radial-gradient(circle at 30% 30%, #4dff88, #1aff5b); left: 70%; }
 
-  50%{
-    left:calc(100% - 300px);
-  }
-}
-
-     .slide
-  {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    background: url(https://images.unsplash.com/photo-1494959764136-6be9eb3c261e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=750&q=80);
-    background-size: cover;
-  }
-
-.slide:before
-  {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: url(assets/Learn_Log.png);
-    background-size: cover; /* contain for split effect */
-    opacity: .5;
-    mix-blend-mode: hard-light;
-    animation: glitch2 10s linear infinite;
-  }
-
-.slide:hover:before
-{
-	animation: glitch1 1s linear infinite;
+@keyframes floatBalloon {
+  0% { bottom: -80px; transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(20px) rotate(10deg); }
+  100% { bottom: 400px; transform: translateX(-10px) rotate(-5deg); }
 }
 
-@keyframes slide1
-{
-	0%
-	{
-		background-position: 0 0;
-		filter: hue-rotate(0deg);
-	}
-	10%
-	{
-		background-position: 5px 0;
-	}
-	20%
-	{
-		background-position: -5px 0;
-	}
-	30%
-	{
-		background-position: 15px 0;
-	}
-	40%
-	{
-		background-position: -5px 0;
-	}
-	50%
-	{
-		background-position: -25px 0;
-	}
-	60%
-	{
-		background-position: -50px 0;
-	}
-	70%
-	{
-		background-position: 0 -20px;
-	}
-	80%
-	{
-		background-position: -60px -20px;
-	}
-	81%
-	{
-		background-position: 0 0;
-	}
-	100%
-	{
-		background-position: 0 0;
-		filter: hue-rotate(360deg);
-	}
-}
-
-@keyframes slide2
-{
-	0%
-	{
-		background-position: 0 0;
-		filter: hue-rotate(0deg);
-	}
-	10%
-	{
-		background-position: 15px 0;
-	}
-	15%
-	{
-		background-position: -15px 0;
-	}
-	20%
-	{
-		filter: hue-rotate(360deg);
-	}
-  25%
-	{
-		background-position: 0 0;
-		filter: hue-rotate(0deg);
-	}
-  100%
-	{
-		background-position: 0 0;
-		filter: hue-rotate(0deg);
-	}
-}
-
-
- /*workshop*/
-  .gallery {
-  --g: 8px;   /* the gap */
-  --s: 400px; /* the size */
-
-  display: grid;
-  border-radius: 50%;
-}
-.gallery > img {
-  grid-area: 1/1;
-  width: 400px;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  transform: translate(var(--_x,0),var(--_y,0));
-  cursor: pointer;
-  z-index: 0;
-  transition: .3s, z-index 0s .3s;
-}
-.gallery img:hover {
-  --_i: 1;
-  z-index: 1;
-  transition: transform .2s, clip-path .3s .2s, z-index 0s;
-}
-.gallery:hover img {
-  transform: translate(0,0);
-}
-.gallery > img:nth-child(1) {
-  clip-path: polygon(50% 50%,calc(50%*var(--_i,0)) calc(120%*var(--_i,0)),0 calc(100%*var(--_i,0)),0 0,100% 0,100% calc(100%*var(--_i,0)),calc(100% - 50%*var(--_i,0)) calc(120%*var(--_i,0)));
-  --_y: calc(-1*var(--g))
-}
-.gallery > img:nth-child(2) {
-  clip-path: polygon(50% 50%,calc(100% - 120%*var(--_i,0)) calc(50%*var(--_i,0)),calc(100% - 100%*var(--_i,0)) 0,100% 0,100% 100%,calc(100% - 100%*var(--_i,0)) 100%,calc(100% - 120%*var(--_i,0)) calc(100% - 50%*var(--_i,0)));
-  --_x: var(--g)
-}
-.gallery > img:nth-child(3) {
-  clip-path: polygon(50% 50%,calc(100% - 50%*var(--_i,0)) calc(100% - 120%*var(--_i,0)),100% calc(100% - 120%*var(--_i,0)),100% 100%,0 100%,0 calc(100% - 100%*var(--_i,0)),calc(50%*var(--_i,0)) calc(100% - 120%*var(--_i,0)));
-  --_y: var(--g)
-}
-.gallery > img:nth-child(4) {
-  clip-path: polygon(50% 50%,calc(120%*var(--_i,0)) calc(50%*var(--_i,0)),calc(100%*var(--_i,0)) 0,0 0,0 100%,calc(100%*var(--_i,0)) 100%,calc(120%*var(--_i,0)) calc(100% - 50%*var(--_i,0)));
-  --_x: calc(-1*var(--g))
-}
-
-/*body {*/
-/*  margin: 0;*/
-/*  min-height: 100vh;*/
-/*  display: grid;*/
-/*  place-content: center;*/
-/*  background: #3B8686;*/
-/*}*/
-  </style>
+    </style>
 </head>
 <body>
 
@@ -237,7 +62,7 @@ section:before{
       <a href="./">Home</a>
       <a href="agenda.html">Agenda</a>
       <a href="last-year.html">Last Year</a>
-      
+
     </div>
   </div>
 </nav>
@@ -287,28 +112,35 @@ section:before{
     </article>
 
     <!-- Right: animated robot -->
-    <aside class="card apg-robot">
-      <div class="apg-robot-frame">
-        <model-viewer
-          src="assets/apgained/robot.glb"
-          alt="AP-GAINED robot"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="1500"
-          rotation-per-second="12deg"
-          interaction-prompt="none"
-          disable-zoom
-          environment-image="neutral"
-          camera-orbit="0deg 78deg 135%"
-          min-camera-orbit="auto auto 115%"
-          max-camera-orbit="auto auto 170%"
-          field-of-view="18deg"
-          min-field-of-view="16deg"
-          max-field-of-view="22deg"
-          style="background-color:transparent; --poster-color:transparent;">
-        </model-viewer>
-      </div>
-    </aside>
+   <aside class="card apg-robot">
+  <div class="apg-robot-frame">
+    <model-viewer
+      id="robot"
+      src="assets/apgained/robot.glb"
+      alt="AP-GAINED robot"
+      camera-controls
+      auto-rotate
+      auto-rotate-delay="1500"
+      rotation-per-second="12deg"
+      interaction-prompt="none"
+      disable-zoom
+      environment-image="neutral"
+      camera-orbit="0deg 78deg 135%"
+      min-camera-orbit="auto auto 115%"
+      max-camera-orbit="auto auto 170%"
+      field-of-view="18deg"
+      min-field-of-view="16deg"
+      max-field-of-view="22deg"
+      style="background-color:transparent; --poster-color:transparent;">
+    </model-viewer>
+  </div>
+
+  <!-- Balloons -->
+  <div class="balloon" id="balloon1"></div>
+  <div class="balloon" id="balloon2"></div>
+  <div class="balloon" id="balloon3"></div>
+</aside>
+
 
     <!-- Row 2: full-width carousel -->
     <div class="card apg-carousel">
@@ -345,11 +177,11 @@ section:before{
         foundations of <em>education roaming</em>, campus identity management (LDAP & GUI), controller/AP configuration,
         wireless security, eduroam tools, governance, and monitoring. The content was tailored to local campus networks so
         participants could apply practices directly, while enabling technologies such as eduID and federated identity
-        management for end users. 
+        management for end users.
       </p>
         <p class="muted">
-        Participants were also given hands-on exposure to configuration tasks, enabling them to translate theory into practice. 
-        The sessions encouraged knowledge sharing among campuses, fostering collaboration and peer-to-peer learning. By the end of the workshop, 
+        Participants were also given hands-on exposure to configuration tasks, enabling them to translate theory into practice.
+        The sessions encouraged knowledge sharing among campuses, fostering collaboration and peer-to-peer learning. By the end of the workshop,
         teams were better prepared to design, deploy, and maintain a secure, scalable eduroam infrastructure.
       </p>
     </article>
@@ -373,20 +205,20 @@ section:before{
     <article class="card">
       <p class="muted">
         This workshop explored essential concepts, protocols, policies, and methods for safeguarding data and assets,
-        strengthening networks, and detecting/handling incidents.It was structured to combine theoretical learning with 
-        practical demonstrations, ensuring participants could apply the knowledge directly. Real-world case studies were 
-        shared to illustrate common threats and effective defense strategies. 
+        strengthening networks, and detecting/handling incidents.It was structured to combine theoretical learning with
+        practical demonstrations, ensuring participants could apply the knowledge directly. Real-world case studies were
+        shared to illustrate common threats and effective defense strategies.
       </p>
       <p class="muted">
-        The trainers guided participants through 
-        hands-on labs, where they practiced identifying vulnerabilities and mitigating risks. Interactive discussions 
-        encouraged participants to reflect on their own campus security policies and procedures. 
-        The workshop also emphasized the importance of continuous monitoring and proactive threat detection. 
+        The trainers guided participants through
+        hands-on labs, where they practiced identifying vulnerabilities and mitigating risks. Interactive discussions
+        encouraged participants to reflect on their own campus security policies and procedures.
+        The workshop also emphasized the importance of continuous monitoring and proactive threat detection.
         By the end, participants had a clear roadmap for enhancing the resilience of their institutional networks.
       </p>
     </article>
     <article class="card">
-      <div class="gallery">
+      <div class="card workshop-grid">
         <figure><img src="assets/lastyear/security/1.jpg" alt="Workshop group photo" loading="lazy" decoding="async"></figure>
         <figure><img src="assets/lastyear/security/2.jpg" alt="Hands-on configuration" loading="lazy" decoding="async"></figure>
         <figure><img src="assets/lastyear/security/3.jpg" alt="Troubleshooting session" loading="lazy" decoding="async"></figure>
@@ -402,16 +234,16 @@ section:before{
 
   <div class="grid cols-2">
     <article class="card">
-      
+
       <p>
         The AIDE workshops, conducted under the auspices of the UNESCO Chair at Asia Pacific University (APU) of Malaysia,
-        were designed to significantly enhance the pedagogical and research capabilities of educators through the 
-        integration of Generative AI (Gen-AI) tools. Each workshop was carried out over four days, with each day focusing 
+        were designed to significantly enhance the pedagogical and research capabilities of educators through the
+        integration of Generative AI (Gen-AI) tools. Each workshop was carried out over four days, with each day focusing
         on carefully structured modules.
       </p>
       <p>
-        The sessions provided educators with both theoretical understanding and practical 
-        demonstrations of how Gen-AI could be responsibly applied in teaching and research. 
+        The sessions provided educators with both theoretical understanding and practical
+        demonstrations of how Gen-AI could be responsibly applied in teaching and research.
         Participants explored strategies for embedding Gen-AI into lesson design, assessment methods, and collaborative learning activities.
       </p>
     </article>
@@ -444,7 +276,20 @@ section:before{
     <small>&copy; <span id="y"></span> LEARN — Lanka Education And Research Network</small>
   </div>
 </footer>
+<script>const robot = document.querySelector("#robot");
+const balloons = document.querySelectorAll(".balloon");
 
+balloons.forEach(balloon => {
+  balloon.addEventListener("click", () => {
+    // Random bounce effect
+    balloon.style.transition = "transform 0.5s ease-out";
+    balloon.style.transform += " translateY(-50px) rotate(30deg)";
+    setTimeout(() => {
+      balloon.style.transform = balloon.style.transform.replace(" translateY(-50px) rotate(30deg)", "");
+    }, 500);
+  });
+});
+</script>
 <script src="assets/app.js"></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
